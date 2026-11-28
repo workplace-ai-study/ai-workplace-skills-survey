@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Use Behaviour &amp; Perceived AI-Related Skill Gaps Survey</title>
+  <meta name="description" content="Anonymous 8-minute workplace research survey on AI use behaviour, appraisals, digital leadership, and perceived AI-related skill gaps for working professionals in India." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI Use Behaviour &amp; Perceived AI-Related Skill Gaps Survey" />
+  <meta property="og:description" content="Anonymous 8-minute workplace survey for working professionals in India. Completely confidential—no name, email, or employer collected." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AI Use Behaviour &amp; Perceived AI-Related Skill Gaps Survey" />
+  <meta name="twitter:description" content="Anonymous 8-minute workplace survey for working professionals in India." />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 12px 48px;
+      background: #EEF2F7;
+      color: #000000;
+      font-family: Calibri, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border: 1px solid #d4d4d4;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e5e5e5;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 9%;
+      background: linear-gradient(90deg, #1B365D, #0F766E);
+      transition: width 0.25s ease;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 5px solid #1B365D;
+      border-radius: 12px;
+      padding: 22px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .survey-title {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #1B365D;
+    }
+    .survey-subtitle {
+      margin: 0 0 18px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      color: #000000;
+    }
+    .about-box {
+      background: #F0F4F8;
+      border-top: 2px solid #1B365D;
+      border-bottom: 2px solid #1B365D;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .about-box h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1B365D;
+    }
+    .about-box p {
+      margin: 0 0 8px;
+      text-align: justify;
+      font-size: 15px;
+      color: #000000;
+    }
+    .about-box p:last-child { margin-bottom: 0; }
+    .section-header {
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #1B365D;
+      font-size: 17px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #1B365D;
+    }
+    .instruction-box {
+      background: #F0F4F8;
+      border-left: 4px solid #1B365D;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      text-align: justify;
+      font-size: 15px;
+      color: #000000;
+    }
+    .scale-legend {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      text-align: justify;
+      color: #000000;
+    }
+    .q-block {
+      padding: 14px 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .q-block:last-of-type { border-bottom: none; }
+    .q-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: justify;
+      color: #000000;
+    }
+    .q-statement {
+      font-weight: 400;
+      margin-bottom: 10px;
+      text-align: justify;
+      color: #000000;
+    }
+    .q-statement strong { font-weight: 700; }
+    .q-help {
+      font-size: 13.5px;
+      margin: -4px 0 10px;
+      text-align: justify;
+      color: #000000;
+    }
+    .opt-list { display: flex; flex-direction: column; gap: 8px; }
+    .opt-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: pointer;
+      color: #000000;
+    }
+    .opt-row.selected {
+      border: 2px solid #1B365D;
+      background: #EFF6FF;
+      font-weight: 700;
+    }
+    .opt-row input {
+      margin-top: 3px;
+      accent-color: #1B365D;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 15.5px;
+      color: #000000;
+      background: #ffffff;
+      border: 1.5px solid #888888;
+      border-radius: 8px;
+    }
+    .text-input:focus, .select-input:focus { outline: none; border-color: #1B365D; box-shadow: 0 0 0 3px rgba(27,54,93,0.12); }
+    .scale-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .scale-row-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .scale-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      border: 1.5px solid #999999;
+      border-radius: 8px;
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      color: #000000;
+      cursor: pointer;
+      user-select: none;
+    }
+    .scale-btn input { position: absolute; opacity: 0; pointer-events: none; }
+    .scale-btn.selected {
+      background: #1B365D;
+      color: #ffffff;
+      border-color: #1B365D;
+    }
+    .scale-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-top: 5px;
+      color: #000000;
+    }
+    .skill-card {
+      border: 1.5px solid #CBD5E1;
+      border-left: 4px solid #1B365D;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .skill-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-align: justify;
+      color: #000000;
+    }
+    .skill-dim-row {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .skill-dim-label { font-weight: 700; font-size: 14.5px; color: #000000; }
+    @media (max-width: 520px) {
+      .skill-dim-row { grid-template-columns: 1fr; gap: 5px; }
+      .card { padding: 18px 14px; }
+    }
+    .err-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border: 2px solid #B91C1C;
+      background: #FEF2F2;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-align: justify;
+      color: #991B1B;
+    }
+    .nav-bar { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; }
+    .btn {
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid #1B365D;
+    }
+    .btn-primary { background: #1B365D; color: #ffffff; margin-left: auto; }
+    .btn-secondary { background: #ffffff; color: #1B365D; }
+    .dim-imp { color: #1B365D; }
+    .dim-cap { color: #0F766E; }
+    .cap-scale .scale-btn.selected { background: #0F766E; border-color: #0F766E; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .step { display: none; }
+    .step.active { display: block; }
+    .center-msg { text-align: center; padding: 28px 12px; }
+    .center-msg p { text-align: justify; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="progress-wrap" id="progressWrap" style="display:none;">
+      <div class="progress-meta">
+        <span id="stepLabel">Section 1 of 11</span>
+        <span id="pctLabel">9%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <form id="surveyForm" class="card" novalidate>
+      <!-- STEP 0: INTRODUCTION / ABOUT -->
+      <div class="step active" data-step="0">
+        <h1 class="survey-title">AI Use Behaviour &amp; Perceived AI-Related Skill Gaps Survey</h1>
+        <p class="survey-subtitle">Estimated Time: 8 Minutes</p>
+
+        <div class="about-box">
+          <h2>About This Survey</h2>
+          <p><strong>What it is about:</strong> This study examines how working professionals evaluate and use Artificial Intelligence (AI) tools in their daily jobs, how supervisors provide digital leadership, and how these factors relate to perceived AI-related skill gaps.</p>
+          <p><strong>Who can take part:</strong> Adults (18+) currently in paid employment in India whose role involves creating, analysing, or communicating information and who have used an AI tool at least once in the past 4 weeks.</p>
+          <p><strong>Privacy &amp; voluntary participation:</strong> Your answers are completely anonymous—no name, email, or employer name is collected. You may stop at any time before submitting.</p>
+          <p><strong>Thank you:</strong> We sincerely thank you for taking the time to share your workplace experience and insights to support this research.</p>
+        </div>
+
+      </div>
+
+      <!-- STEP 1: CONSENT & ELIGIBILITY -->
+      <div class="step" data-step="1">
+        <h2 class="section-header">Section 1: Consent &amp; Eligibility</h2>
+        <div class="instruction-box"><strong>Instructions:</strong> Please confirm your consent and answer the three quick eligibility questions below. If you select No to any item in this section, you do not need to continue.</div>
+
+        <div class="q-block">
+          <span class="q-label">1. I have read the information above, I am at least 18 years old, and I freely agree to take part.</span>
+          <div class="opt-list">
+            <label class="opt-row"><input type="radio" name="c1" value="Yes" /> Yes</label>
+            <label class="opt-row"><input type="radio" name="c1" value="No" /> No</label>
+          </div>
+        </div>
+        <div class="q-block">
+          <span class="q-label">2. Are you currently working in a paid job in India?</span>
+          <div class="opt-list">
+            <label class="opt-row"><input type="radio" name="s1" value="Yes" /> Yes</label>
+            <label class="opt-row"><input type="radio" name="s1" value="No" /> No</label>
+          </div>
+        </div>
+        <div class="q-block">
+          <span class="q-label">3. Does your regular work mainly involve creating, analysing, or sharing information (such as reports, emails, spreadsheets, code, research, or presentations)?</span>
+          <div class="opt-list">
+            <label class="opt-row"><input type="radio" name="s2" value="Yes" /> Yes</label>
+            <label class="opt-row"><input type="radio" name="s2" value="No" /> No</label>
+          </div>
+        </div>
+        <div class="q-block">
+          <span class="q-label">4. In the past 28 calendar days (4 weeks), have you used an AI tool at least once for a task in your paid work?</span>
+          <div class="opt-list">
+            <label class="opt-row"><input type="radio" name="s3" value="Yes" /> Yes</label>
+            <label class="opt-row"><input type="radio" name="s3" value="No" /> No</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: MAIN AI TOOL -->
+      <div class="step" data-step="2">
+        <h2 class="section-header">Section 2: Your Main AI Tool at Work</h2>
+        <div class="instruction-box"><strong>Instructions:</strong> First select all AI tool types you used for paid work in the past 4 weeks, then choose the single tool you used most often. Keep that main AI tool in mind when answering Sections 4 through 7.</div>
+
+        <div class="q-block">
+          <span class="q-label">1. AI tool types used in the past 28 days (select all that apply):</span>
+          <div class="opt-list" id="toolCheckboxes"></div>
+        </div>
+        <div class="q-block">
+          <span class="q-label">2. Single AI tool type used MOST often (select one):</span>
+          <div class="opt-list" id="toolRadios"></div>
+        </div>
+        <div class="q-block">
+          <label class="q-label" for="mainToolName">3. Name of your main AI tool (optional):</label>
+          <input class="text-input" id="mainToolName" name="mainToolName" type="text" placeholder="e.g., ChatGPT, Gemini, Microsoft Copilot, Claude" />
+        </div>
+        <div class="q-block">
+          <span class="q-label">4. Work activity you used this main AI tool for MOST often:</span>
+          <div class="opt-list" id="activityRadios"></div>
+        </div>
+      </div>
+
+      <!-- STEP 3: AI USE BEHAVIOUR -->
+      <div class="step" data-step="3">
+        <h2 class="section-header">Section 3: AI Use Behaviour (Past 28 Days)</h2>
+        <div class="instruction-box"><strong>Instructions:</strong> Think back over the last 4 weeks (28 calendar days). Enter whole numbers for your workdays, select your typical daily AI time, and rate how deeply you integrate AI into complex work tasks.</div>
+
+        <div class="q-block">
+          <label class="q-label" for="u1">1. Out of the last 4 weeks (28 days), how many days did you work? (Enter 1–28):</label>
+          <input class="text-input" id="u1" name="u1" type="number" min="1" max="28" step="1" placeholder="Enter a number from 1 to 28" />
+        </div>
+        <div class="q-block">
+          <label class="q-label" for="u2">2. Out of those workdays, on how many days did you use your main AI tool at least once?</label>
+          <div class="q-help">Must be a whole number between 0 and your paid workdays entered in Question 1.</div>
+          <input class="text-input" id="u2" name="u2" type="number" min="0" max="28" step="1" placeholder="Enter a number from 0 up to Question 1" />
+        </div>
+        <div class="q-block">
+          <span class="q-label">3. On a typical day when you used AI for work, how much time in total did you spend using AI tools?</span>
+          <div class="opt-list" id="u3Radios"></div>
+        </div>
+        <div class="q-block">
+          <span class="q-label">4. How deeply do you use this AI tool for complex, decision-heavy work (beyond simple searches or rough drafts)?</span>
+          <div class="scale-legend"><strong>Depth Scale (1–7):</strong> 1 = Basic searches only &nbsp;|&nbsp; 2 = Very simple tasks &nbsp;|&nbsp; 3 = Routine drafting &nbsp;|&nbsp; 4 = Mixed everyday use &nbsp;|&nbsp; 5 = Analysis &amp; research &nbsp;|&nbsp; 6 = Complex problem-solving &nbsp;|&nbsp; 7 = Complex, decision-heavy work</div>
+          <div id="u4Scale"></div>
+        </div>
+      </div>
+
+      <!-- STEP 4: AI ANXIETY -->
+      <div class="step" data-step="4">
+        <h2 class="section-header">Section 4: AI Anxiety</h2>
+        <div class="instruction-box"><strong>Instructions:</strong> Thinking about your main AI tool, please indicate how much you agree or disagree with each statement below.</div>
+        <div class="scale-legend" data-scale7></div>
+        <div id="sec4Items"></div>
+      </div>
+
+      <!-- STEP 5: AI TRUST -->
+      <div class="step" data-step="5">
+        <h2 class="section-header">Section 5: AI Trust</h2>
+        <div class="instruction-box"><strong>Instructions:</strong> Rate how dependable, consistent, and transparent your main AI tool feels during your regular work tasks.</div>
+        <div class="scale-legend" data-scale7></div>
+        <div id="sec5Items"></div>
+      </div>
+
+      <!-- STEP 6: PERFORMANCE EXPECTANCY -->
+      <div class="step" data-step="6">
+        <h2 class="section-header">Section 6: Performance Expectancy</h2>
+        <div class="instruction-box"><strong>Instructions:</strong> Rate how useful your main AI tool is for your speed, effectiveness, and overall work quality.</div>
+        <div class="scale-legend" data-scale7></div>
+        <div id="sec6Items"></div>
+      </div>
+
+      <!-- STEP 7: AI SELF-EFFICACY -->
+      <div class="step" data-step="7">
+        <h2 class="section-header">Section 7: AI Self-Efficacy</h2>
+        <div class="instruction-box"><strong>Instructions:</strong> Thinking about your own ability, rate how confident you feel judging, verifying, and using your main AI tool effectively at work.</div>
+        <div class="scale-legend" data-scale7></div>
+        <div id="sec7Items"></div>
+      </div>
+
+      <!-- STEP 8: PERCEIVED AI-RELATED SKILL GAPS -->
+      <div class="step" data-step="8">
+        <h2 class="section-header">Section 8: Perceived AI-Related Skill Gaps</h2>
+        <div class="instruction-box"><strong>Instructions:</strong> Think about how your job role is evolving with AI. Indicate how much you agree with each statement about your current AI-related skill gaps.</div>
+        <div class="scale-legend" data-scale7></div>
+        <div id="sec8Items"></div>
+      </div>
+
+      <!-- STEP 9: DIGITAL LEADERSHIP -->
+      <div class="step" data-step="9">
+        <h2 class="section-header">Section 9: Digital Leadership</h2>
+        <div class="instruction-box"><strong>Instructions:</strong> First let us know whether there is a leader in your organisation (such as a manager, department head, senior leader, or IT/digital lead) who guides your work. If Yes, rate Statements 1–5 below thinking about that workplace leadership; if No, click Next to continue directly to Section 10.</div>
+
+        <div class="q-block">
+          <span class="q-label">Leadership check: Is there a leader in your organisation (such as a manager, department head, senior leader, or IT/digital lead) who guides your work?</span>
+          <div class="opt-list">
+            <label class="opt-row"><input type="radio" name="s4" value="Yes" /> Yes (Answer Statements 1–5 below)</label>
+            <label class="opt-row"><input type="radio" name="s4" value="No" /> No (Skip directly to Section 10)</label>
+          </div>
+        </div>
+
+        <div id="dlContainer" style="display:none; margin-top: 12px;">
+          <div class="scale-legend" data-scale7></div>
+          <div id="sec9Items"></div>
+        </div>
+      </div>
+
+      <!-- STEP 10: AI COMPETENCY IMPORTANCE & CAPABILITY -->
+      <div class="step" data-step="10">
+        <h2 class="section-header">Section 10: AI Skills — Job Need vs. Your Current Skill</h2>
+        <div class="instruction-box"><strong>Instructions:</strong> Rate each of the 8 everyday AI skills below on two separate rows:<br>&bull; <strong>Importance (Job Need):</strong> How much does your current job require this skill? (0 = Not needed at all, 5 = Very high need)<br>&bull; <strong>Capability (Your Skill):</strong> How good are YOU at doing this skill right now? (0 = Cannot do it yet, 5 = Very skilled)<br><em>Note: Even if a skill is not needed in your job (Importance = 0), still rate your own personal Capability honestly.</em></div>
+        <div class="scale-legend"><strong>Skill Rating Scale (0–5 for both rows):</strong> 0 = Not at all &nbsp;|&nbsp; 1 = Very low &nbsp;|&nbsp; 2 = Low &nbsp;|&nbsp; 3 = Moderate &nbsp;|&nbsp; 4 = High &nbsp;|&nbsp; 5 = Very high</div>
+        <div id="sec10Skills"></div>
+      </div>
+
+      <!-- STEP 11: GENERAL PREFERENCES & DEMOGRAPHIC CONTROLS -->
+      <div class="step" data-step="11">
+        <h2 class="section-header">Section 11: Quick Final Questions &amp; Your Work Profile</h2>
+        <div class="instruction-box"><strong>Instructions:</strong> Almost done! Please rate the three quick colour-preference statements using the 1 to 7 scale, then select the options that best describe your role and organisation.</div>
+        <div class="scale-legend" data-scale7></div>
+        <div id="sec11Marker"></div>
+
+        <h2 class="section-header" style="margin-top: 22px;">Your Role &amp; Organisation</h2>
+        <div id="sec11Demographics"></div>
+      </div>
+
+      <!-- SCREEN-OUT & COMPLETION SCREENS -->
+      <div class="step" data-step="screenout">
+        <div class="center-msg">
+          <h2 class="section-header" style="text-align:center;">Thank You for Your Time</h2>
+          <p>Based on your responses in Section 1, this survey is specifically intended for adults (18+) currently in paid knowledge-work employment in India who have used an AI tool in the past 4 weeks. Thank you very much for your interest—no further questions are needed, and you may now close this window.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="done">
+        <div class="center-msg">
+          <h2 class="section-header" style="text-align:center;">Response Recorded — Thank You!</h2>
+          <p>Thank you very much for taking the time to share your experience. Your anonymous response has been recorded successfully. You may now close this window.</p>
+        </div>
+      </div>
+
+      <div class="err-banner" id="errBanner"></div>
+
+      <div class="nav-bar" id="navBar">
+        <button type="button" class="btn btn-secondary" id="prevBtn" style="display:none;">Back</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">Start Survey</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function() {
+      var SCALE7_HTML = '<strong>Agreement Scale (1–7):</strong> 1 = Strongly Disagree &nbsp;|&nbsp; 2 = Disagree &nbsp;|&nbsp; 3 = Somewhat Disagree &nbsp;|&nbsp; 4 = Neither Agree nor Disagree &nbsp;|&nbsp; 5 = Somewhat Agree &nbsp;|&nbsp; 6 = Agree &nbsp;|&nbsp; 7 = Strongly Agree';
+      var scaleLegends = document.querySelectorAll('[data-scale7]');
+      for (var i = 0; i < scaleLegends.length; i++) {
+        scaleLegends[i].innerHTML = SCALE7_HTML;
+      }
+
+      /* Universal visual selection state */
+      document.getElementById('surveyForm').addEventListener('change', function(e) {
+        var inp = e.target;
+        if (!inp || !inp.name) return;
+        if (inp.type === 'radio') {
+          var group = document.querySelectorAll('input[name="' + inp.name + '"]');
+          for (var g = 0; g < group.length; g++) {
+            if (group[g].parentElement) {
+              group[g].parentElement.classList.toggle('selected', group[g].checked);
+            }
+          }
+        } else if (inp.type === 'checkbox') {
+          if (inp.parentElement) {
+            inp.parentElement.classList.toggle('selected', inp.checked);
+          }
+        }
+      });
+
+      function makeRadioList(containerId, name, options, isCheckbox) {
+        var wrap = document.getElementById(containerId);
+        for (var j = 0; j < options.length; j++) {
+          var lbl = document.createElement('label');
+          lbl.className = 'opt-row';
+          var inp = document.createElement('input');
+          inp.type = isCheckbox ? 'checkbox' : 'radio';
+          inp.name = name;
+          inp.value = options[j];
+          lbl.appendChild(inp);
+          lbl.appendChild(document.createTextNode(' ' + options[j]));
+          wrap.appendChild(lbl);
+        }
+      }
+
+      function makeScale(name, minVal, maxVal, leftLbl, rightLbl) {
+        var wrap = document.createElement('div');
+        var row = document.createElement('div');
+        row.className = (maxVal - minVal === 5) ? 'scale-row-6' : 'scale-row';
+        for (var v = minVal; v <= maxVal; v++) {
+          var lbl = document.createElement('label');
+          lbl.className = 'scale-btn';
+          var inp = document.createElement('input');
+          inp.type = 'radio';
+          inp.name = name;
+          inp.value = String(v);
+          lbl.appendChild(inp);
+          lbl.appendChild(document.createTextNode(String(v)));
+          row.appendChild(lbl);
+        }
+        wrap.appendChild(row);
+        if (leftLbl || rightLbl) {
+          var ends = document.createElement('div');
+          ends.className = 'scale-ends';
+          var sL = document.createElement('span');
+          sL.textContent = leftLbl;
+          var sR = document.createElement('span');
+          sR.textContent = rightLbl;
+          ends.appendChild(sL);
+          ends.appendChild(sR);
+          wrap.appendChild(ends);
+        }
+        return wrap;
+      }
+
+      function renderLikertSection(containerId, items) {
+        var wrap = document.getElementById(containerId);
+        for (var k = 0; k < items.length; k++) {
+          var blk = document.createElement('div');
+          blk.className = 'q-block';
+          var st = document.createElement('div');
+          st.className = 'q-statement';
+          var numEl = document.createElement('strong');
+          numEl.textContent = (k + 1) + '. ';
+          st.appendChild(numEl);
+          st.appendChild(document.createTextNode(items[k].text));
+          blk.appendChild(st);
+          blk.appendChild(makeScale(items[k].name, 1, 7, '1 = Strongly Disagree', '7 = Strongly Agree'));
+          wrap.appendChild(blk);
+        }
+      }
+
+      var toolTypes = [
+        'AI chat or writing assistant (e.g., ChatGPT, Gemini, Claude)',
+        'Built-in AI inside office apps (e.g., Microsoft Copilot, Google Docs/Sheets AI)',
+        'AI coding or programming helper (e.g., GitHub Copilot, Cursor)',
+        'AI data, forecasting, or analytics tool (e.g., Power BI Copilot, Tableau AI, Julius AI)',
+        'AI image, audio, or design tool (e.g., Canva AI, Midjourney)',
+        'Other AI tool'
+      ];
+      makeRadioList('toolCheckboxes', 'toolTypes', toolTypes, true);
+      makeRadioList('toolRadios', 'mainToolType', toolTypes, false);
+      makeRadioList('activityRadios', 'mainActivity', [
+        'Writing or communication', 'Research or information search', 'Planning or project work',
+        'Data analysis or forecasting', 'Coding or technical work', 'Decision support', 'Other knowledge work'
+      ], false);
+      makeRadioList('u3Radios', 'u3', [
+        'Under 15 minutes', '15–30 minutes', '31–60 minutes', '1–2 hours', 'More than 2 hours'
+      ], false);
+      document.getElementById('u4Scale').appendChild(makeScale('u4', 1, 7, '1 = Basic searches only', '7 = Complex, decision-heavy work'));
+
+      renderLikertSection('sec4Items', [
+        { name: 'anx1', text: 'I feel uneasy when I have to use this AI tool for work.' },
+        { name: 'anx2', text: 'I worry that using this AI tool the wrong way could cause mistakes in my work.' },
+        { name: 'anx3', text: 'I feel nervous about depending on this AI tool for important work tasks.' },
+        { name: 'anx4', text: 'Trying to keep up with how to use this AI tool well for my job feels stressful.' }
+      ]);
+
+      renderLikertSection('sec5Items', [
+        { name: 'tr1', text: 'I can count on this AI tool to work smoothly without sudden glitches or failures.' },
+        { name: 'tr2', text: 'I find this AI tool’s answers reliable enough to use for my work.' },
+        { name: 'tr3', text: 'This AI tool gives consistent results when I use it for similar tasks.' },
+        { name: 'tr4', text: 'This AI tool behaves predictably enough that I can rely on it at work.' },
+        { name: 'tr5', text: 'It is easy for me to tell when this AI tool might be unsure or wrong.' },
+        { name: 'tr6', text: 'This AI tool generally stays within safe and proper limits for workplace use.' }
+      ]);
+
+      renderLikertSection('sec6Items', [
+        { name: 'pe1', text: 'Using this AI tool helps me finish my work tasks faster.' },
+        { name: 'pe2', text: 'Using this AI tool helps me do my job better overall.' },
+        { name: 'pe3', text: 'Using this AI tool improves the quality and output of my work.' },
+        { name: 'ac1', text: 'To show you are reading carefully, please select 5 (Somewhat Agree) for this line.' }
+      ]);
+
+      renderLikertSection('sec7Items', [
+        { name: 'se1', text: 'I feel confident deciding when to use this AI tool—and when not to—for a work task.' },
+        { name: 'se2', text: 'I feel confident spotting and fixing mistakes in what this AI tool produces.' },
+        { name: 'se3', text: 'I feel confident figuring out how to use this AI tool for a new task on my own, without step-by-step help.' }
+      ]);
+
+      renderLikertSection('sec8Items', [
+        { name: 'sg1', text: 'Growing AI use in my job now demands advanced AI skills that I have not yet learned.' },
+        { name: 'sg2', text: 'Using AI well in my job requires practical skills (like writing good prompts and checking AI answers) that I still need to build.' },
+        { name: 'sg3', text: 'There is a clear gap between my current AI skills and what my job now expects.' },
+        { name: 'sg4', text: 'As AI tools keep changing at work, I increasingly feel I need to upgrade my job skills to keep up.' }
+      ]);
+
+      renderLikertSection('sec9Items', [
+        { name: 'dl1', text: 'My workplace leadership gives clear guidance on when we should and should not use AI at work.' },
+        { name: 'dl2', text: 'My workplace leadership clearly explains when AI answers must be double-checked by a human.' },
+        { name: 'dl3', text: 'My workplace leadership actively encourages and helps our team build practical AI skills.' },
+        { name: 'dl4', text: 'My workplace leadership gives helpful, practical advice when an AI tool gives wrong or unexpected results.' },
+        { name: 'dl5', text: 'My workplace leadership makes it safe to talk about AI problems and uses our feedback to improve how we use AI.' }
+      ]);
+
+      var s4Radios = document.querySelectorAll('input[name="s4"]');
+      for (var r = 0; r < s4Radios.length; r++) {
+        s4Radios[r].addEventListener('change', function() {
+          document.getElementById('dlContainer').style.display = (this.value === 'Yes') ? 'block' : 'none';
+        });
+      }
+
+      var skills = [
+        'Knowing which work tasks are right for AI (and which are not)',
+        'Writing clear prompts or instructions so AI gives useful answers',
+        'Giving AI the right background facts or data to work with',
+        'Spotting mistakes, wrong facts, or bias in AI answers',
+        'Editing and improving AI answers until they fit the job',
+        'Blending AI answers with my own job knowledge and judgment',
+        'Using AI safely without sharing private or confidential information',
+        'Being clear about where AI was used and taking responsibility for the final work'
+      ];
+      var skWrap = document.getElementById('sec10Skills');
+      for (var s = 0; s < skills.length; s++) {
+        var n = s + 1;
+        var card = document.createElement('div');
+        card.className = 'skill-card';
+        var titleDiv = document.createElement('div');
+        titleDiv.className = 'skill-title';
+        titleDiv.textContent = n + '. ' + skills[s];
+        card.appendChild(titleDiv);
+
+        var r1 = document.createElement('div');
+        r1.className = 'skill-dim-row';
+        var l1 = document.createElement('div');
+        l1.className = 'skill-dim-label dim-imp';
+        l1.textContent = 'Importance (Job Need)';
+        r1.appendChild(l1);
+        r1.appendChild(makeScale('sk' + n + '_imp', 0, 5, '', ''));
+
+        var r2 = document.createElement('div');
+        r2.className = 'skill-dim-row';
+        var l2 = document.createElement('div');
+        l2.className = 'skill-dim-label dim-cap';
+        l2.textContent = 'Capability (Your Skill)';
+        r2.appendChild(l2);
+        var capScale = makeScale('sk' + n + '_cap', 0, 5, '', '');
+        capScale.className = 'cap-scale';
+        r2.appendChild(capScale);
+
+        card.appendChild(r1);
+        card.appendChild(r2);
+        skWrap.appendChild(card);
+      }
+
+      renderLikertSection('sec11Marker', [
+        { name: 'mv1', text: 'I prefer blue over other colours for everyday items.' },
+        { name: 'mv2', text: 'I like the colour blue.' },
+        { name: 'mv3', text: 'Blue is a pleasant colour to look at.' }
+      ]);
+
+      var demoSpecs = [
+        { name: 'f1', label: '1. Organisation sector:', opts: ['Education', 'Government / Public Services', 'IT / Technology', 'Professional Services', 'Finance / Insurance', 'Manufacturing / Engineering', 'Healthcare / Life Sciences', 'Consulting / Media / Other'] },
+        { name: 'f2', label: '2. Total paid work experience (all jobs):', opts: ['Under 1 year', '1–3 years', '4–6 years', '7–10 years', '11–15 years', 'More than 15 years'] },
+        { name: 'f3', label: '3. How long have you been in your current job role?', opts: ['Under 1 year', '1–3 years', '4–6 years', '7–10 years', 'More than 10 years'] },
+        { name: 'f4', label: '4. How long have you used AI tools for work?', opts: ['Under 6 months', '6–12 months', '1–2 years', 'More than 2 years'] },
+        { name: 'f5', label: '5. Formal workplace AI training received?', opts: ['Yes', 'No', 'Not sure'] },
+        { name: 'f6', label: '6. Has your organisation shared written rules or guidelines on using AI at work?', opts: ['Yes', 'No', 'Not sure'] },
+        { name: 'f7', label: '7. Organisation size (employees):', opts: ['Under 50', '50–249', '250–999', '1,000 or more', 'Not sure'] },
+        { name: 'f8', label: '8. Age group:', opts: ['18–24', '25–34', '35–44', '45–54', '55 or older', 'Prefer not to say'] },
+        { name: 'f9', label: '9. Gender:', opts: ['Woman', 'Man', 'Transgender', 'Prefer not to say'] },
+        { name: 'f10', label: '10. Highest completed education:', opts: ['Secondary / Diploma', 'Bachelor’s degree', 'Master’s degree', 'Doctoral degree', 'Prefer not to say'] }
+      ];
+      var demoWrap = document.getElementById('sec11Demographics');
+      for (var d = 0; d < demoSpecs.length; d++) {
+        var blk = document.createElement('div');
+        blk.className = 'q-block';
+        var lblSpan = document.createElement('span');
+        lblSpan.className = 'q-label';
+        lblSpan.textContent = demoSpecs[d].label;
+        blk.appendChild(lblSpan);
+        var list = document.createElement('div');
+        list.className = 'opt-list';
+        for (var o = 0; o < demoSpecs[d].opts.length; o++) {
+          var oLbl = document.createElement('label');
+          oLbl.className = 'opt-row';
+          var oInp = document.createElement('input');
+          oInp.type = 'radio';
+          oInp.name = demoSpecs[d].name;
+          oInp.value = demoSpecs[d].opts[o];
+          oLbl.appendChild(oInp);
+          oLbl.appendChild(document.createTextNode(' ' + demoSpecs[d].opts[o]));
+          list.appendChild(oLbl);
+        }
+        blk.appendChild(list);
+        demoWrap.appendChild(blk);
+      }
+
+      var states = [
+        'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat',
+        'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh',
+        'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab',
+        'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh',
+        'Uttarakhand', 'West Bengal', 'Andaman and Nicobar Islands', 'Chandigarh',
+        'Dadra and Nagar Haveli and Daman and Diu', 'Delhi (NCT)', 'Jammu and Kashmir',
+        'Ladakh', 'Lakshadweep', 'Puducherry'
+      ];
+      var stBlk = document.createElement('div');
+      stBlk.className = 'q-block';
+      var stLbl = document.createElement('label');
+      stLbl.className = 'q-label';
+      stLbl.setAttribute('for', 'f11');
+      stLbl.textContent = '11. Indian State or Union Territory where you mainly work:';
+      stBlk.appendChild(stLbl);
+      var sel = document.createElement('select');
+      sel.className = 'select-input';
+      sel.id = 'f11';
+      sel.name = 'f11';
+      var defOpt = document.createElement('option');
+      defOpt.value = '';
+      defOpt.textContent = '-- Select State or Union Territory --';
+      sel.appendChild(defOpt);
+      for (var stIdx = 0; stIdx < states.length; stIdx++) {
+        var optEl = document.createElement('option');
+        optEl.value = states[stIdx];
+        optEl.textContent = states[stIdx];
+        sel.appendChild(optEl);
+      }
+      stBlk.appendChild(sel);
+      demoWrap.appendChild(stBlk);
+
+      var currentStep = 0;
+      var totalSteps = 11;
+      var errBanner = document.getElementById('errBanner');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+
+      function showErr(msg) {
+        errBanner.textContent = msg;
+        errBanner.style.display = 'block';
+      }
+      function clearErr() {
+        errBanner.style.display = 'none';
+        errBanner.textContent = '';
+      }
+      function getRadio(name) {
+        var el = document.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : '';
+      }
+      function missingAny(names) {
+        for (var m = 0; m < names.length; m++) {
+          if (getRadio(names[m]) === '') return true;
+        }
+        return false;
+      }
+
+      function showStep(stepKey) {
+        clearErr();
+        var steps = document.querySelectorAll('.step');
+        for (var x = 0; x < steps.length; x++) steps[x].classList.remove('active');
+        document.querySelector('.step[data-step="' + stepKey + '"]').classList.add('active');
+        window.scrollTo(0, 0);
+
+        if (stepKey === 'screenout' || stepKey === 'done') {
+          document.getElementById('navBar').style.display = 'none';
+          document.getElementById('progressWrap').style.display = 'none';
+          return;
+        }
+        currentStep = Number(stepKey);
+        if (currentStep === 0) {
+          document.getElementById('progressWrap').style.display = 'none';
+          prevBtn.style.display = 'none';
+          nextBtn.textContent = 'Start Survey';
+          return;
+        }
+        document.getElementById('progressWrap').style.display = 'block';
+        var pct = Math.round((currentStep / totalSteps) * 100);
+        document.getElementById('stepLabel').textContent = 'Section ' + currentStep + ' of ' + totalSteps;
+        document.getElementById('pctLabel').textContent = pct + '%';
+        document.getElementById('progressFill').style.width = pct + '%';
+        prevBtn.style.display = 'inline-block';
+        nextBtn.textContent = currentStep === totalSteps ? 'Submit Survey' : 'Next';
+      }
+
+      function validateStep(step) {
+        clearErr();
+        if (step === 1) {
+          if (missingAny(['c1', 's1', 's2', 's3'])) {
+            showErr('Please answer all four questions in Section 1 before continuing.');
+            return false;
+          }
+          if (getRadio('c1') === 'No' || getRadio('s1') === 'No' || getRadio('s2') === 'No' || getRadio('s3') === 'No') {
+            showStep('screenout');
+            return false;
+          }
+        } else if (step === 2) {
+          var checkedTools = document.querySelectorAll('input[name="toolTypes"]:checked');
+          if (checkedTools.length === 0 || !getRadio('mainToolType') || !getRadio('mainActivity')) {
+            showErr('Please select at least one AI tool type, your main AI tool type, and your main work activity.');
+            return false;
+          }
+        } else if (step === 3) {
+          var u1Str = document.getElementById('u1').value.trim();
+          var u2Str = document.getElementById('u2').value.trim();
+          var u1 = Number(u1Str), u2 = Number(u2Str);
+          if (!u1Str || Math.floor(u1) !== u1 || u1 < 1 || u1 > 28) {
+            showErr('Please enter a whole number between 1 and 28 for paid workdays (Question 1).');
+            return false;
+          }
+          if (!u2Str || Math.floor(u2) !== u2 || u2 < 0 || u2 > 28) {
+            showErr('Please enter a whole number between 0 and 28 for AI workdays (Question 2).');
+            return false;
+          }
+          if (u2 > u1) {
+            showErr('Question 2 (' + u2 + ' days) cannot be greater than your total paid workdays in Question 1 (' + u1 + ' days). Please adjust before continuing.');
+            return false;
+          }
+          if (!getRadio('u3') || !getRadio('u4')) {
+            showErr('Please answer Questions 3 and 4 before continuing.');
+            return false;
+          }
+        } else if (step === 4) {
+          if (missingAny(['anx1', 'anx2', 'anx3', 'anx4'])) {
+            showErr('Please select a rating (1 to 7) for every statement in Section 4.');
+            return false;
+          }
+        } else if (step === 5) {
+          if (missingAny(['tr1', 'tr2', 'tr3', 'tr4', 'tr5', 'tr6'])) {
+            showErr('Please select a rating (1 to 7) for every statement in Section 5.');
+            return false;
+          }
+        } else if (step === 6) {
+          if (missingAny(['pe1', 'pe2', 'pe3', 'ac1'])) {
+            showErr('Please select a rating (1 to 7) for every statement in Section 6.');
+            return false;
+          }
+        } else if (step === 7) {
+          if (missingAny(['se1', 'se2', 'se3'])) {
+            showErr('Please select a rating (1 to 7) for every statement in Section 7.');
+            return false;
+          }
+        } else if (step === 8) {
+          if (missingAny(['sg1', 'sg2', 'sg3', 'sg4'])) {
+            showErr('Please select a rating (1 to 7) for every statement in Section 8.');
+            return false;
+          }
+        } else if (step === 9) {
+          var s4 = getRadio('s4');
+          if (!s4) {
+            showErr('Please indicate whether there is a leader in your organisation who guides your work.');
+            return false;
+          }
+          if (s4 === 'Yes' && missingAny(['dl1', 'dl2', 'dl3', 'dl4', 'dl5'])) {
+            showErr('Please select a rating (1 to 7) for all five leadership statements.');
+            return false;
+          }
+        } else if (step === 10) {
+          for (var sk = 1; sk <= 8; sk++) {
+            if (getRadio('sk' + sk + '_imp') === '' || getRadio('sk' + sk + '_cap') === '') {
+              showErr('Please select both an Importance rating and a Capability rating (0 to 5) for Skill ' + sk + '.');
+              return false;
+            }
+          }
+        } else if (step === 11) {
+          var req11 = ['mv1', 'mv2', 'mv3', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'f9', 'f10'];
+          if (missingAny(req11) || !document.getElementById('f11').value) {
+            showErr('Please answer all questions in Section 11 before submitting.');
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function collectPayload() {
+        var payload = {};
+        var checkedTools = document.querySelectorAll('input[name="toolTypes"]:checked');
+        payload.toolTypes = [];
+        for (var t = 0; t < checkedTools.length; t++) {
+          payload.toolTypes.push(checkedTools[t].value);
+        }
+        var radios = document.querySelectorAll('#surveyForm input[type="radio"]:checked');
+        for (var rr = 0; rr < radios.length; rr++) {
+          payload[radios[rr].name] = radios[rr].value;
+        }
+        payload.mainToolName = document.getElementById('mainToolName').value.trim();
+        payload.u1 = document.getElementById('u1').value.trim();
+        payload.u2 = document.getElementById('u2').value.trim();
+        payload.f11 = document.getElementById('f11').value;
+        return payload;
+      }
+
+      prevBtn.addEventListener('click', function() {
+        if (currentStep > 0) showStep(currentStep - 1);
+      });
+
+      nextBtn.addEventListener('click', function() {
+        if (!validateStep(currentStep)) return;
+        if (currentStep < totalSteps) {
+          showStep(currentStep + 1);
+        } else {
+          var payload = collectPayload();
+          nextBtn.disabled = true;
+          nextBtn.textContent = 'Submitting...';
+          var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZazjVXVf4EbnVLVsJFghXvyG9PUuG0U4MSDuNLK84WoaHO-n_bZsLFcJgr-l1WrY/exec';
+          if (typeof google !== 'undefined' && google.script && google.script.run) {
+            google.script.run
+              .withSuccessHandler(function() { showStep('done'); })
+              .withFailureHandler(function(err) {
+                nextBtn.disabled = false;
+                nextBtn.textContent = 'Submit Survey';
+                showErr('Submission failed. Please try again. (' + (err && err.message ? err.message : err) + ')');
+              })
+              .submitSurveyResponse(payload);
+          } else {
+            fetch(APPS_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            })
+            .then(function() { showStep('done'); })
+            .catch(function(err) {
+              nextBtn.disabled = false;
+              nextBtn.textContent = 'Submit Survey';
+              showErr('Network error while submitting. Please check your internet connection and tap Submit Survey again.');
+            });
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
